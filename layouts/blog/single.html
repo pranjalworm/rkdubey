@@ -1,0 +1,56 @@
+{{ define "title" }}{{ .Title }} — {{ .Site.Title }}{{ end }}
+
+{{ define "description" }}{{ with .Params.excerpt }}{{ . }}{{ else }}{{ .Summary }}{{ end }}{{ end }}
+
+{{ define "main" }}
+  <article>
+
+    <header class="post-header">
+      {{ with .Params.category }}
+        <p class="label">{{ . }}</p>
+      {{ end }}
+      <h1>{{ .Title }}</h1>
+      <p class="post-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">
+          {{- .Date.Format "2 January 2006" -}}
+        </time>
+        &nbsp;·&nbsp; {{ .ReadingTime }} min read
+      </p>
+    </header>
+
+    {{ with .Params.cover }}
+      {{ $img := resources.Get . }}
+      {{ with $img }}
+        <figure class="post-featured-image">
+          {{ $processed := .Resize "960x webp" }}
+          <img
+            src="{{ $processed.RelPermalink }}"
+            alt="{{ $.Title }}"
+            width="{{ $processed.Width }}"
+            height="{{ $processed.Height }}"
+            loading="lazy"
+          />
+          {{ with $.Params.coverCaption }}
+            <figcaption>{{ . }}</figcaption>
+          {{ end }}
+        </figure>
+      {{ end }}
+    {{ end }}
+
+    <div class="post-body">
+      {{ .Content }}
+    </div>
+
+    <footer class="post-footer">
+      {{ with .Params.tags }}
+        <ul class="post-tags">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      {{ else }}
+        <span></span>
+      {{ end }}
+      <a class="btn-text" href="/blog/">← Back to Blog</a>
+    </footer>
+
+  </article>
+{{ end }}

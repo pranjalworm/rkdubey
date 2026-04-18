@@ -1,0 +1,51 @@
+{{ define "title" }}Blog — {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+  <div class="blog-header container">
+    <p class="label">Writing</p>
+    <h1>Blog</h1>
+    {{ with .Site.Params.blogDescription }}
+      <p class="blog-desc">{{ . }}</p>
+    {{ end }}
+  </div>
+
+  <div class="post-list">
+    {{ range (.Pages.ByDate.Reverse) }}
+      {{ $page := . }}
+      <article class="post-card">
+        {{ with .Params.cover }}
+          {{ $img := resources.Get . }}
+          {{ with $img }}
+            <a href="{{ $page.RelPermalink }}">
+              <img
+                class="post-card-cover"
+                src="{{ .RelPermalink }}"
+                alt="{{ $page.Title }}"
+                loading="lazy"
+              />
+            </a>
+          {{ end }}
+        {{ end }}
+        <div class="post-card-body">
+          <p class="post-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">
+              {{- .Date.Format "2 January 2006" -}}
+            </time>
+            &nbsp;·&nbsp; {{ .ReadingTime }} min read
+          </p>
+          <h2 class="post-title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h2>
+          {{ with .Params.excerpt }}
+            <p class="post-excerpt">{{ . }}</p>
+          {{ else }}
+            <p class="post-excerpt">{{ .Summary }}</p>
+          {{ end }}
+          <a class="read-more" href="{{ .RelPermalink }}">Read more →</a>
+        </div>
+      </article>
+    {{ else }}
+      <p class="no-posts">No posts yet — check back soon.</p>
+    {{ end }}
+  </div>
+{{ end }}
