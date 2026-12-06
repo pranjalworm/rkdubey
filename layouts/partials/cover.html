@@ -12,9 +12,11 @@
         src="{{ $m.RelPermalink }}"
         srcset="{{ $s.RelPermalink }} 480w, {{ $m.RelPermalink }} 960w, {{ $l.RelPermalink }} 1200w"
         sizes="{{ $.sizes }}"
-        alt="{{ $page.Title }}"
+        alt="{{ $page.Params.coverAlt }}"
         width="{{ $m.Width }}" height="{{ $m.Height }}"
         loading="{{ $.loading | default "lazy" }}" decoding="async" />
     </div>
+  {{- else -}}
+    {{- warnf "%s: cover %q not found in assets/" $page $page.Params.cover -}}
   {{- end -}}
 {{- end -}}

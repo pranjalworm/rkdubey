@@ -1,9 +1,9 @@
-{{ define "title" }}Notes from Life — {{ .Site.Title }}{{ end }}
+{{ define "title" }}{{ .Title }} — {{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
   <div class="blog-header container">
-    <h1>Notes from Life</h1>
-    {{ with .Site.Params.blogDescription }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.description }}
       <p class="blog-desc">{{ . }}</p>
     {{ end }}
   </div>
@@ -11,7 +11,7 @@
   <div class="post-list">
     {{ range (.Pages.ByDate.Reverse) }}
       {{ $page := . }}
-      <article class="post-card">
+      <article class="post-card" lang="{{ .Params.contentLang | default site.Language.Locale }}">
         {{ if .Params.cover }}
           <a class="post-card-cover" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">
             {{ partial "cover.html" (dict "page" $page "sizes" "(max-width: 1100px) 92vw, 972px") }}
@@ -30,7 +30,7 @@
           {{ with .Params.excerpt }}
             <p class="post-excerpt">{{ . }}</p>
           {{ else }}
-            <p class="post-excerpt">{{ .Summary }}</p>
+            <p class="post-excerpt">{{ .Summary | plainify | truncate 240 }}</p>
           {{ end }}
           <a class="read-more" href="{{ .RelPermalink }}">Read more →</a>
         </div>

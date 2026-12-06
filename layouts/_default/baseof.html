@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ .Params.contentLang | default .Site.LanguageCode }}">
+<html lang="{{ site.Language.Locale }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,7 +26,7 @@
     <nav>
       <a href="/" class="nav-brand">{{ .Site.Title }}</a>
       <ul class="nav-links">
-        <li><a href="/blog/">Notes from Life</a></li>
+        <li><a href="{{ with site.GetPage "/blog" }}{{ .RelPermalink }}{{ end }}">{{ with site.GetPage "/blog" }}{{ .Title }}{{ end }}</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>

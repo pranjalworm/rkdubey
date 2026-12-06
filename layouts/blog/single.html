@@ -1,6 +1,6 @@
 {{ define "title" }}{{ .Title }} — {{ .Site.Title }}{{ end }}
 
-{{ define "description" }}{{ with .Params.excerpt }}{{ . }}{{ else }}{{ .Summary }}{{ end }}{{ end }}
+{{ define "description" }}{{ with .Params.excerpt }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}{{ end }}
 
 {{ define "main" }}
   <article>
@@ -9,7 +9,7 @@
       {{ with .Params.category }}
         <p class="label">{{ . }}</p>
       {{ end }}
-      <h1>{{ .Title }}</h1>
+      <h1 lang="{{ .Params.contentLang | default site.Language.Locale }}">{{ .Title }}</h1>
       <p class="post-meta">
         <time datetime="{{ .Date.Format "2006-01-02" }}">
           {{- .Date.Format "2 January 2006" -}}
@@ -27,7 +27,7 @@
       </figure>
     {{ end }}
 
-    <div class="post-body">
+    <div class="post-body" lang="{{ .Params.contentLang | default site.Language.Locale }}">
       {{ .Content }}
     </div>
 
@@ -39,7 +39,7 @@
       {{ else }}
         <span></span>
       {{ end }}
-      <a class="btn-text" href="/blog/">← Back to Notes from Life</a>
+      <a class="btn-text" href="/blog/">← Back to {{ (site.GetPage "/blog").Title }}</a>
     </footer>
 
   </article>

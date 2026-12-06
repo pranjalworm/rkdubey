@@ -138,6 +138,16 @@ nav {
   color: var(--primary);
 }
 
+.nav-brand:focus-visible,
+.nav-links a:focus-visible,
+.btn-primary:focus-visible,
+.btn-text:focus-visible,
+.read-more:focus-visible,
+.post-title a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
 /* ── 6. Buttons & CTAs ────────────────────────────────────────── */
 .btn-primary {
   display: inline-block;
@@ -885,18 +895,18 @@ form {
 
 /* Hindi (Devanagari) reading comfort: no synthetic italics, lighter weights
    avoided, and roomier line height for matras. */
-html[lang="hi"] .post-body {
+.post-body[lang="hi"] {
   font-size: 1.25rem;
   line-height: 2;
 }
-html[lang="hi"] .post-body h2,
-html[lang="hi"] .post-body h3,
-html[lang="hi"] h1 {
+.post-body[lang="hi"] h2,
+.post-body[lang="hi"] h3,
+.post-header h1[lang="hi"] {
   font-style: normal;
   font-weight: 600;
   line-height: 1.5;
 }
-html[lang="hi"] .post-body ol {
+.post-body[lang="hi"] ol {
   margin-bottom: 1.5em;
 }
 .post-card:lang(hi) .post-title,

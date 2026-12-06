@@ -11,12 +11,12 @@
         Observations, reflections, and essays on the people, places, and
         moments that stay with us.
       </p>
-      <a href="{{ "blog/" | relURL }}" class="btn-primary">Read Notes from Life</a>
+      <a href="{{ "blog/" | relURL }}" class="btn-primary">Read {{ (site.GetPage "/blog").Title }}</a>
     </div>
     {{ with (site.GetPage "/blog").Pages.ByDate.Reverse }}
     {{ $post := index . 0 }}
     <div class="hero-portrait">
-      <div class="post-card-body">
+      <div class="post-card-body" lang="{{ $post.Params.contentLang | default site.Language.Locale }}">
         <span class="label">Latest Post</span>
         <p class="post-meta">
           <time datetime="{{ $post.Date.Format "2006-01-02" }}">
@@ -30,7 +30,7 @@
         {{ with $post.Params.excerpt }}
         <p class="post-excerpt">{{ . }}</p>
         {{ else }}
-        <p class="post-excerpt">{{ $post.Summary }}</p>
+        <p class="post-excerpt">{{ $post.Summary | plainify | truncate 240 }}</p>
         {{ end }}
         <a class="read-more" href="{{ $post.RelPermalink }}">Read more →</a>
       </div>
