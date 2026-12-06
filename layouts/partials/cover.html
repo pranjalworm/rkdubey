@@ -1,0 +1,20 @@
+{{- /* Fixed-ratio cover frame: the photo is never cropped or stretched; a blurred
+       copy of it fills any leftover space. Context: dict "page" . "sizes" "..." */ -}}
+{{- $page := .page -}}
+{{- with $page.Params.cover -}}
+  {{- with resources.Get . -}}
+    {{- $bg := .Resize "48x webp q40" -}}
+    {{- $s := .Resize "480x webp" -}}
+    {{- $m := .Resize "960x webp" -}}
+    {{- $l := .Resize "1200x webp" -}}
+    <div class="cover-frame" style="--cover-bg:url('{{ $bg.RelPermalink }}')">
+      <img
+        src="{{ $m.RelPermalink }}"
+        srcset="{{ $s.RelPermalink }} 480w, {{ $m.RelPermalink }} 960w, {{ $l.RelPermalink }} 1200w"
+        sizes="{{ $.sizes }}"
+        alt="{{ $page.Title }}"
+        width="{{ $m.Width }}" height="{{ $m.Height }}"
+        loading="{{ $.loading | default "lazy" }}" decoding="async" />
+    </div>
+  {{- end -}}
+{{- end -}}
