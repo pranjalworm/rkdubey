@@ -12,18 +12,10 @@
     {{ range (.Pages.ByDate.Reverse) }}
       {{ $page := . }}
       <article class="post-card">
-        {{ with .Params.cover }}
-          {{ $img := resources.Get . }}
-          {{ with $img }}
-            <a href="{{ $page.RelPermalink }}">
-              <img
-                class="post-card-cover"
-                src="{{ .RelPermalink }}"
-                alt="{{ $page.Title }}"
-                loading="lazy"
-              />
-            </a>
-          {{ end }}
+        {{ if .Params.cover }}
+          <a class="post-card-cover" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">
+            {{ partial "cover.html" (dict "page" $page "sizes" "(max-width: 1100px) 92vw, 972px") }}
+          </a>
         {{ end }}
         <div class="post-card-body">
           <p class="post-meta">
