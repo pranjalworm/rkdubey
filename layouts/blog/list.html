@@ -1,9 +1,8 @@
-{{ define "title" }}Blog — {{ .Site.Title }}{{ end }}
+{{ define "title" }}Notes from Life — {{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
   <div class="blog-header container">
-    <p class="label">Writing</p>
-    <h1>Blog</h1>
+    <h1>Notes from Life</h1>
     {{ with .Site.Params.blogDescription }}
       <p class="blog-desc">{{ . }}</p>
     {{ end }}

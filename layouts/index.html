@@ -4,29 +4,38 @@
   <!-- Hero -->
   <section id="hero">
     <div class="hero-text">
-      <div class="hero-meta">
-        <span class="label">Writer. Observer. Storyteller.</span>
-      </div>
       <h1 class="hero-title">
-        Writing his first story, inspired by a lifetime.
+        Notes from life, written as it unfolds.
       </h1>
       <p class="hero-subtitle">
-        RK Dubey chronicles the overlooked figures who shaped modern India —
-        beginning with the definitive biography of RK Singh, the country's
-        premier perfumer.
+        Observations, reflections, and essays on the people, places, and
+        moments that stay with us.
       </p>
-      <a href="#current" class="btn-primary">Learn More</a>
+      <a href="{{ "blog/" | relURL }}" class="btn-primary">Read Notes from Life</a>
     </div>
+    {{ with (site.GetPage "/blog").Pages.ByDate.Reverse }}
+    {{ $post := index . 0 }}
     <div class="hero-portrait">
-      {{ with resources.Get "RkDubey.webp" }}
-      <img
-        src="{{ .RelPermalink }}"
-        alt="RK Dubey, author portrait"
-        fetchpriority="high"
-      />
-      {{ end }}
-      <span class="portrait-caption label">RK Dubey</span>
+      <div class="post-card-body">
+        <span class="label">Latest Post</span>
+        <p class="post-meta">
+          <time datetime="{{ $post.Date.Format "2006-01-02" }}">
+            {{- $post.Date.Format "2 January 2006" -}}
+          </time>
+          &nbsp;·&nbsp; {{ $post.ReadingTime }} min read
+        </p>
+        <h2 class="post-title">
+          <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
+        </h2>
+        {{ with $post.Params.excerpt }}
+        <p class="post-excerpt">{{ . }}</p>
+        {{ else }}
+        <p class="post-excerpt">{{ $post.Summary }}</p>
+        {{ end }}
+        <a class="read-more" href="{{ $post.RelPermalink }}">Read more →</a>
+      </div>
     </div>
+    {{ end }}
   </section>
 
   <!-- Pull Quote -->
@@ -72,6 +81,20 @@
         <span class="label">Forthcoming &nbsp;·&nbsp; Biography</span>
         <span class="label">Expected 2026</span>
       </div>
+    </div>
+  </section>
+
+  <!-- Author -->
+  <section id="author">
+    <div class="author-portrait">
+      {{ with resources.Get "RkDubey.webp" }}
+      <img
+        src="{{ .RelPermalink }}"
+        alt="RK Dubey, author portrait"
+        loading="lazy"
+      />
+      {{ end }}
+      <span class="portrait-caption label">RK Dubey</span>
     </div>
   </section>
 
